@@ -16,16 +16,19 @@ npm run build && npm start
 ## Contact form
 
 `POST /api/contact` validates and sanitises input, rate-limits per IP, and rejects bots via a
-honeypot field and a minimum fill time. Email is delivered through the [Resend](https://resend.com)
-HTTP API. Copy `.env.example` to `.env.local` and set:
+honeypot field and a minimum fill time. It then hands the enquiry to the SylphCorps backend
+(`POST {API_BASE_URL}/v1/contact`, the same endpoint the portfolio uses), which emails the inbox
+and sends the visitor an automatic reply. See `src/lib/backend.ts`.
+
+Settings are server-only and are read from the shared file `<home>/frontend-config/shared.env`
+(loaded by `load-shared-env.mjs`), or from the process environment:
 
 | Variable | Example |
 | --- | --- |
-| `RESEND_API_KEY` | `re_…` (server-only) |
-| `CONTACT_TO_EMAIL` | `hello@sylphcorps.com` |
-| `CONTACT_FROM_EMAIL` | `SylphCorps Website <web@sylphcorps.com>` (domain must be verified in Resend) |
+| `NEWS_API_KEY` | backend API key (server-only, never `NEXT_PUBLIC_`) |
+| `API_BASE_URL` | optional, defaults to `https://api.sylphcorpsmedia.com/api` |
 
-Until these are set, the API answers `503 not_configured` and the form tells visitors their
+Until `NEWS_API_KEY` is set, the API answers `503 not_configured` and the form tells visitors their
 message was **not** sent and offers a pre-filled email instead. It never fakes success.
 
 The in-memory rate limiter is per server instance; on serverless hosting, swap it for a shared

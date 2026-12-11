@@ -58,7 +58,9 @@ export default function SmoothScroll() {
       gsap.ticker.lagSmoothing(0);
     }
 
-    // Intercept same-page hash links so they glide instead of jumping.
+    // Intercept same-page hash links so they glide instead of jumping. This listens in the
+    // capture phase, before Next's <Link> handles the click, so the router never pushes the
+    // hash (which left "#top" stuck in the address bar and ignored a second click on the logo).
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as HTMLElement).closest("a");
@@ -67,11 +69,15 @@ export default function SmoothScroll() {
       if (!href || !href.includes("#")) return;
       const url = new URL(href, window.location.href);
       if (url.pathname !== window.location.pathname || !url.hash) return;
-      const ok = url.hash === "#top" ? scrollTop() : scrollToTarget(url.hash);
-      if (ok) {
-        e.preventDefault();
-        history.replaceState(null, "", url.hash === "#top" ? url.pathname : url.hash);
-      }
+      const isTop = url.hash === "#top";
+      if (!isTop && !document.querySelector(url.hash)) return;
+      const go = () => (isTop ? scrollTop() : scrollToTarget(url.hash));
+      // A link inside the open menu: scrolling is paused until the menu has closed.
+      if (window.__lenis?.isStopped) window.setTimeout(go, 90);
+      else go();
+      e.preventDefault();
+      // Keep the address clean: a section name in it would go stale as soon as you scroll on.
+      history.replaceState(history.state, "", url.pathname + url.search);
     };
 
     function scrollTop() {
@@ -80,10 +86,10 @@ export default function SmoothScroll() {
       return true;
     }
 
-    document.addEventListener("click", onClick);
+    document.addEventListener("click", onClick, true);
 
     return () => {
-      document.removeEventListener("click", onClick);
+      document.removeEventListener("click", onClick, true);
       if (tick) gsap.ticker.remove(tick);
       lenis?.destroy();
       if (window.__lenis === lenis) delete window.__lenis;
@@ -96,6 +102,8 @@ export default function SmoothScroll() {
     const id = window.setTimeout(() => {
       if (hash && hash !== "#top") scrollToTarget(hash);
       else window.__lenis?.scrollTo(0, { immediate: true });
+      // Arriving from another page with a hash: scroll there, then tidy the address.
+      if (hash) history.replaceState(history.state, "", window.location.pathname + window.location.search);
       ScrollTrigger.refresh();
     }, 60);
     return () => window.clearTimeout(id);

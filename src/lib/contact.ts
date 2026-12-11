@@ -52,7 +52,3 @@ export function validate(v: ContactInput): ContactErrors {
     e.description = "Please share a little more about your project (at least 20 characters).";
   return e;
 }
-
-export function escapeHtml(s: string) {
-  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-}
