@@ -1,4 +1,4 @@
-# SYLPHCORPS TECHNOLOGIES — sylphcorps.com
+# SYLPHCORPS TECHNOLOGIES — tech.sylphcorps.com
 
 Marketing site for SYLPHCORPS TECHNOLOGIES. *Innovation in Motion.*
 
@@ -10,29 +10,31 @@ Three.js / React Three Fiber / drei / postprocessing · GSAP + ScrollTrigger · 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run build && npm start
+npm run build      # static site in ./out
 ```
+
+## Hosting
+
+The site is a static export (`output: "export"`): `npm run build` writes everything to `./out`.
+`.github/workflows/deploy.yml` builds and publishes it to GitHub Pages on every push to `main`, at
+**tech.sylphcorps.com** (set by `public/CNAME`). Pages use trailing-slash URLs (`/careers/`) so each
+is a folder with its own `index.html`. The share image is a static file, `src/app/opengraph-image.png`.
 
 ## Contact form
 
-`POST /api/contact` validates and sanitises input, rate-limits per IP, and rejects bots via a
-honeypot field and a minimum fill time. It then hands the enquiry to the SylphCorps backend
-(`POST {API_BASE_URL}/v1/contact`, the same endpoint the portfolio uses), which emails the inbox
-and sends the visitor an automatic reply. See `src/lib/backend.ts`.
+GitHub Pages has no server, so the form posts to the parent site's endpoint,
+`https://sylphcorps.com/api/contact/tech` (in the `sylphcorps` repo). That endpoint validates the
+enquiry, rate-limits it, and forwards it with its server-only `NEWS_API_KEY` to the SylphCorps
+backend, which emails the inbox and replies to the visitor. No key ever reaches this site.
 
-Settings are server-only and are read from the shared file `<home>/frontend-config/shared.env`
-(loaded by `load-shared-env.mjs`), or from the process environment:
+The project types and budgets in `src/lib/site.ts` must match `src/lib/tech-contact.ts` in the
+parent repo: change both together.
 
-| Variable | Example |
-| --- | --- |
-| `NEWS_API_KEY` | backend API key (server-only, never `NEXT_PUBLIC_`) |
-| `API_BASE_URL` | optional, defaults to `https://api.sylphcorpsmedia.com/api` |
+To test against a local copy of the parent site, set `NEXT_PUBLIC_CONTACT_ENDPOINT`
+(for example `http://localhost:3200/api/contact/tech`) before `npm run dev`.
 
-Until `NEWS_API_KEY` is set, the API answers `503 not_configured` and the form tells visitors their
-message was **not** sent and offers a pre-filled email instead. It never fakes success.
-
-The in-memory rate limiter is per server instance; on serverless hosting, swap it for a shared
-store (e.g. Upstash Redis) if abuse becomes a problem.
+If delivery isn't configured or fails, the form says so and offers a pre-filled email instead.
+It never fakes success.
 
 ## Where things live
 

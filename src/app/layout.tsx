@@ -82,7 +82,7 @@ const jsonLd = {
           "@type": "Service",
           name: s.title,
           description: s.description,
-          url: `${site.url}/services/${s.slug}`,
+          url: `${site.url}/services/${s.slug}/`,
           provider: { "@id": `${site.url}/#organization` },
         },
       })),

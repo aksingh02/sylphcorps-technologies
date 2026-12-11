@@ -35,7 +35,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
     "@type": "Service",
     name: s.title,
     description: s.seoDescription,
-    url: `${site.url}/services/${s.slug}`,
+    url: `${site.url}/services/${s.slug}/`,
     provider: { "@type": "Organization", name: site.name, url: site.url },
     serviceType: s.title,
     hasOfferCatalog: {

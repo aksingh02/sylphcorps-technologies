@@ -1,11 +1,14 @@
-// Server-only settings (such as NEWS_API_KEY) from the shared file outside the repo.
-import "./load-shared-env.mjs";
 import type { NextConfig } from "next";
 
+/**
+ * Static export for GitHub Pages: `npm run build` writes the whole site to ./out.
+ * There is no server, so the contact form posts to sylphcorps.com (see site.contactEndpoint).
+ */
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  // /careers/ → careers/index.html, which GitHub Pages serves without a folder/file clash.
+  trailingSlash: true,
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {

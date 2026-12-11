@@ -9,11 +9,17 @@ export const site = {
   shortName: "SylphCorps",
   tagline: "Innovation in Motion.",
   url: "https://tech.sylphcorps.com",
-  email: "hello@sylphcorps.com",
+  email: "tech@sylphcorps.com",
   description:
     "SYLPHCORPS TECHNOLOGIES is a digital engineering studio building premium websites, web applications, mobile apps, SaaS platforms and AI-powered solutions.",
   /** Sister brand owned by the same founders. */
   sister: { name: "SylphCorps Media", url: "https://sylphcorpsmedia.com" },
+  /**
+   * Where the contact form sends enquiries. This site is static (GitHub Pages), so the
+   * parent site, sylphcorps.com, receives them and forwards them with its server-only key.
+   * NEXT_PUBLIC_CONTACT_ENDPOINT can point elsewhere while developing; it is a URL, not a secret.
+   */
+  contactEndpoint: process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://sylphcorps.com/api/contact/tech",
 } as const;
 
 export type NavItem = { label: string; href: string };

@@ -103,7 +103,7 @@ export default function Contact() {
     setStatus({ kind: "sending" });
     const honeypot = (formRef.current?.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(site.contactEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...v, website: honeypot, startedAt: startedAt.current }),
@@ -369,7 +369,7 @@ export default function Contact() {
                     <div className="flex flex-col-reverse items-start gap-4 pt-2 md:col-span-2 md:flex-row md:items-center md:justify-between">
                       <p id="form-note" className="max-w-xs text-xs leading-relaxed text-dim">
                         We use your details only to respond to your enquiry. See our{" "}
-                        <a href="/privacy" className="underline underline-offset-2 hover:text-fg">
+                        <a href="/privacy/" className="underline underline-offset-2 hover:text-fg">
                           privacy policy
                         </a>
                         .
