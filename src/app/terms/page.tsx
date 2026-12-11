@@ -15,7 +15,7 @@ export default function TermsPage() {
       <PageHeader eyebrow="Legal" title="Terms of Use" intro="Last updated: December 2026" />
       <Prose>
         <p>
-          These terms apply to your use of <a href={site.url}>sylphcorps.com</a>. By using the website you agree to
+          These terms apply to your use of <a href={site.url}>tech.sylphcorps.com</a>. By using the website you agree to
           them. Any project work is governed by a separate written agreement.
         </p>
         <h2>Website content</h2>

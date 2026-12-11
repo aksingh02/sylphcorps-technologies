@@ -8,7 +8,7 @@ export const site = {
   name: "SYLPHCORPS TECHNOLOGIES",
   shortName: "SylphCorps",
   tagline: "Innovation in Motion.",
-  url: "https://sylphcorps.com",
+  url: "https://tech.sylphcorps.com",
   email: "hello@sylphcorps.com",
   description:
     "SYLPHCORPS TECHNOLOGIES is a digital engineering studio building premium websites, web applications, mobile apps, SaaS platforms and AI-powered solutions.",

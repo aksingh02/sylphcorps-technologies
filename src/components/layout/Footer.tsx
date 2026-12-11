@@ -56,7 +56,7 @@ export default function Footer() {
               {site.email}
             </a>
             <a href={site.url} className="footer-link text-muted hover:text-fg">
-              sylphcorps.com
+              tech.sylphcorps.com
             </a>
           </div>
         </div>

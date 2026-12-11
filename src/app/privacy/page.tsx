@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How SYLPHCORPS TECHNOLOGIES collects, uses and protects information submitted through sylphcorps.com.",
+  description: "How SYLPHCORPS TECHNOLOGIES collects, uses and protects information submitted through tech.sylphcorps.com.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <Prose>
         <p>
           This policy explains how {site.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) handles personal information when
-          you visit <a href={site.url}>sylphcorps.com</a> or contact us.
+          you visit <a href={site.url}>tech.sylphcorps.com</a> or contact us.
         </p>
         <h2>Information we collect</h2>
         <ul>
